@@ -49,6 +49,7 @@ public enum WaterStyle {
             BufferedReader reader = new BufferedReader(new FileReader(optionsFile));
             WaterBiomeColor.STYLE = WaterStyle.values()[Integer.parseInt(reader.readLine())];
         } catch (Exception e) {
+            //noinspection CallToPrintStackTrace
             e.printStackTrace();
         }
     }

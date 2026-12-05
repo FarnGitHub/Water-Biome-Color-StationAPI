@@ -17,7 +17,8 @@ public class WaterBiomeColor {
         humid *= temp;
         int tempIndex = (int)((1.0D - temp) * 255D);
         int humidIndex = (int)((1.0D - humid) * 255D);
-        return WaterColors.colorMap[humidIndex << 8 | tempIndex];
+        int colorMapLength = WaterColors.colorMap.length;
+        return WaterColors.colorMap[(humidIndex << 8 | tempIndex) % colorMapLength];
     }
 
     public static void setDynamicTextureColor(float waterValue, LocalIntRef r, LocalIntRef g, LocalIntRef b, LocalIntRef a) {
